@@ -27,13 +27,20 @@ cd diary
 # テンプレートファイルの作成
 touch template.md
 
-# 初期化
+# 初期化 (前月以前の日記は自動でアーカイブされる)
 
 diary-generator init
 
-# アーカイブ
+# 自動アーカイブをしない場合
+diary-generator init --no-auto-archive
+
+# アーカイブ (月を指定)
 
 diary-generator archive --target-ym 2023-01
+
+# アーカイブ (前月以前をまとめて)
+
+diary-generator archive --auto
 
 # サマリ
 

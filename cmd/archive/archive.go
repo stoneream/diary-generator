@@ -13,6 +13,9 @@ import (
 
 type ArchiveCmd struct {
 	TargetYM string
+	// SkipAssets が true の場合は assets ディレクトリを移動しない
+	// (複数月をまとめてアーカイブする際、最後の月にだけ assets を移動するため)
+	SkipAssets bool
 }
 
 func (p *ArchiveCmd) Execute() error {
@@ -61,7 +64,7 @@ func (p *ArchiveCmd) Execute() error {
 
 	// フォルダの移動 (assets)
 	assetsDirPath := filepath.Join(currentDir, "assets")
-	if _, err := os.Stat(assetsDirPath); err == nil {
+	if _, err := os.Stat(assetsDirPath); err == nil && !p.SkipAssets {
 		archiveAssetsDirPath := filepath.Join(archiveDirPath, "assets")
 		err = os.Rename(assetsDirPath, archiveAssetsDirPath)
 		if err != nil {
