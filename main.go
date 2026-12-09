@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"log"
 	"os"
 	"time"
@@ -55,13 +56,25 @@ func main() {
 				Flags: []cli.Flag{
 					&cli.StringFlag{
 						Name:  "target-ym",
-						Usage: "target year and month (e.g. 2024-01). if omitted, all months before the current month are archived",
+						Usage: "target year and month (e.g. 2024-01)",
+					},
+					&cli.BoolFlag{
+						Name:  "auto",
+						Usage: "archive all months before the current month",
 					},
 				},
 				Action: func(c *cli.Context) error {
 					targetYM := c.String("target-ym")
+					auto := c.Bool("auto")
 
-					if targetYM == "" {
+					if auto && targetYM != "" {
+						return errors.New("--target-ym and --auto cannot be specified at the same time")
+					}
+					if !auto && targetYM == "" {
+						return errors.New("either --target-ym or --auto must be specified")
+					}
+
+					if auto {
 						cmd := archive.AutoArchiveCmd{
 							Now: time.Now(),
 						}

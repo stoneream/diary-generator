@@ -40,7 +40,7 @@ diary-generator archive --target-ym 2023-01
 
 # アーカイブ (前月以前をまとめて)
 
-diary-generator archive
+diary-generator archive --auto
 
 # サマリ
 
@@ -60,11 +60,11 @@ diary-generator summary --target-prefix diary_
 - 当月の日記は対象外です
 - `assets` ディレクトリはどの月のものか判別できないため、アーカイブ対象のうち最も新しい月に移動します
 
-`init` を使わずに定期実行したい場合は、cron などから `diary-generator archive` を実行してください。
+`init` を使わずに定期実行したい場合は、cron などから `diary-generator archive --auto` を実行してください。
 
 ```bash
 # 毎月1日 0:05 に実行する例
-5 0 1 * * cd /path/to/diary && diary-generator archive
+5 0 1 * * cd /path/to/diary && diary-generator archive --auto
 ```
 
 ## download
