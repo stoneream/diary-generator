@@ -11,6 +11,12 @@ mise run test
 mise run vet
 ```
 
+## release
+
+1. `version.go` の `Version` を上げて main にマージする
+2. Actions の Release ワークフローを main で手動実行する (`v<Version>` のタグが作られ、バイナリ付きのリリースドラフトが作成される)
+3. ドラフトのリリースノートを確認して公開する
+
 ## install
 
 ```bash

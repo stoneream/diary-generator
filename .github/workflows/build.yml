@@ -1,15 +1,33 @@
 name: Build
-on: [push]
+
+on:
+  push:
+  workflow_call:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   build:
+    name: Build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # https://github.com/actions/checkout/tree/v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup mise
         uses: jdx/mise-action@8418fedb1110381a0d3ba51a7a415d7c1b884550 # https://github.com/jdx/mise-action/tree/v5.2.2
       - name: Install dependencies
         run: mise run deps
+      - name: Vet
+        run: mise run vet
+      - name: Test
+        run: mise run test
       - name: Build
         run: mise run build
